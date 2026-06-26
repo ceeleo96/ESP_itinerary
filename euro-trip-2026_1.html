@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euro Trip 2026 — Madrid & Mallorca</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE4;
+    --terracotta: #C4613A;
+    --terracotta-light: #E8896A;
+    --ocean: #2B5F7E;
+    --ocean-light: #4A8FAD;
+    --sage: #6B8C6E;
+    --ink: #1A1A18;
+    --warm-white: #FDFAF5;
+    --gold: #C9972B;
+    --muted: #8C8074;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(196,97,58,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(43,95,126,0.22) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--terracotta-light);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 10vw, 120px);
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,239,228,0.6);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+  }
+
+  .hero-dates {
+    display: flex;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-date-pill {
+    border: 1px solid rgba(245,239,228,0.2);
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,239,228,0.3);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(245,239,228,0.3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.1); }
+  }
+
+  /* OVERVIEW STRIP */
+  .overview-strip {
+    background: var(--terracotta);
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .overview-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--sand);
+  }
+
+  .overview-icon {
+    font-size: 22px;
+  }
+
+  .overview-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    display: block;
+  }
+
+  .overview-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    display: block;
+    line-height: 1.2;
+  }
+
+  /* SECTION STRUCTURE */
+  .destination-section {
+    padding: 0 0 80px;
+  }
+
+  .destination-header {
+    padding: 80px 60px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    border-bottom: 1px solid rgba(26,26,24,0.1);
+    margin-bottom: 50px;
+  }
+
+  .destination-header.madrid {
+    background: linear-gradient(135deg, rgba(196,97,58,0.06) 0%, transparent 60%);
+  }
+
+  .destination-header.mallorca {
+    background: linear-gradient(135deg, rgba(43,95,126,0.06) 0%, transparent 60%);
+  }
+
+  .dest-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 140px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(26,26,24,0.05);
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    pointer-events: none;
+  }
+
+  .dest-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+    display: block;
+    font-weight: 500;
+  }
+
+  .dest-tag.ocean { color: var(--ocean); }
+
+  .dest-city {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -1px;
+  }
+
+  .dest-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dest-dates-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--sand);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    width: fit-content;
+  }
+
+  .dest-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* DAYS */
+  .days-container {
+    padding: 0 60px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .day-card {
+    border: 1px solid rgba(26,26,24,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .day-card:hover {
+    box-shadow: 0 8px 40px rgba(26,26,24,0.08);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--sand);
+  }
+
+  .day-number-block {
+    background: var(--ink);
+    color: var(--sand);
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+    flex-shrink: 0;
+  }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .day-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 2px;
+  }
+
+  .day-title-area {
+    padding: 20px 28px;
+    flex: 1;
+  }
+
+  .day-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .day-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .badge-beach { background: rgba(43,95,126,0.12); color: var(--ocean); }
+  .badge-food { background: rgba(196,97,58,0.12); color: var(--terracotta); }
+  .badge-explore { background: rgba(107,140,110,0.15); color: var(--sage); }
+  .badge-activity { background: rgba(201,151,43,0.15); color: var(--gold); }
+  .badge-travel { background: rgba(26,26,24,0.08); color: var(--ink); }
+  .badge-confirmed { background: var(--terracotta); color: white; }
+
+  .day-content {
+    background: var(--warm-white);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .day-content.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  .content-block h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .timeline-time {
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 500;
+    min-width: 75px;
+    padding-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .timeline-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .timeline-text strong {
+    font-weight: 500;
+  }
+
+  .timeline-text .confirmed {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+
+  .simple-list li {
+    font-size: 14px;
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    list-style: none;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(26,26,24,0.05);
+  }
+
+  .simple-list li:last-child { border-bottom: none; }
+
+  .simple-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 11px;
+    top: 7px;
+  }
+
+  .simple-list.ocean li::before { color: var(--ocean); }
+
+  /* MINI SECTION FOR MALLORCA BASES */
+  .base-divider {
+    margin: 50px 60px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .base-divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(26,26,24,0.12);
+  }
+
+  .base-divider-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* BOOKING CHECKLIST */
+  .checklist-section {
+    background: var(--ink);
+    padding: 80px 60px;
+    margin-top: 60px;
+  }
+
+  .checklist-header {
+    margin-bottom: 50px;
+  }
+
+  .checklist-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta-light);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .checklist-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1;
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .checklist-item {
+    border: 1px solid rgba(245,239,228,0.12);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .checklist-item.urgent {
+    border-color: var(--terracotta);
+  }
+
+  .checklist-priority {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta-light);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .checklist-item.urgent .checklist-priority {
+    color: var(--terracotta-light);
+  }
+
+  .checklist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .checklist-detail {
+    font-size: 13px;
+    color: rgba(245,239,228,0.5);
+    line-height: 1.5;
+  }
+
+  .checklist-detail strong {
+    color: rgba(245,239,228,0.8);
+    font-weight: 500;
+  }
+
+  .urgent-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--terracotta);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  /* MAYBE LIST */
+  .maybe-section {
+    padding: 60px;
+    background: var(--sand);
+  }
+
+  .maybe-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .maybe-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    line-height: 1;
+  }
+
+  .maybe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .maybe-card {
+    background: var(--warm-white);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid rgba(26,26,24,0.08);
+  }
+
+  .maybe-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .maybe-card-detail {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* MADRID SPECIFICS */
+  .madrid-extras {
+    padding: 0 60px 60px;
+  }
+
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .extras-card {
+    background: var(--sand);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .extras-card h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(26,26,24,0.1);
+  }
+
+  .extras-card ul {
+    list-style: none;
+  }
+
+  .extras-card ul li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(26,26,24,0.06);
+    color: var(--ink);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .extras-card ul li:last-child { border-bottom: none; }
+
+  .extras-card ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 18px;
+    line-height: 1;
+    top: 4px;
+  }
+
+  /* SECTION INTRO */
+  .section-intro {
+    padding: 0 60px 40px;
+  }
+
+  .section-intro-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .section-intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: rgba(245,239,228,0.4);
+  }
+
+  .footer-dates {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.3);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .destination-header { grid-template-columns: 1fr; padding: 40px 24px 30px; }
+    .days-container { padding: 0 24px; }
+    .day-content { grid-template-columns: 1fr; }
+    .overview-strip { padding: 24px; gap: 30px; }
+    .checklist-section { padding: 50px 24px; }
+    .maybe-section { padding: 40px 24px; }
+    .madrid-extras { padding: 0 24px 40px; }
+    .section-intro { padding: 0 24px 30px; }
+    .base-divider { margin: 30px 24px; }
+    footer { padding: 30px 24px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .day-card:nth-child(1) { animation-delay: 0.05s; }
+  .day-card:nth-child(2) { animation-delay: 0.1s; }
+  .day-card:nth-child(3) { animation-delay: 0.15s; }
+  .day-card:nth-child(4) { animation-delay: 0.2s; }
+  .day-card:nth-child(5) { animation-delay: 0.25s; }
+  .day-card:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">August 2026 · Euro Trip</p>
+  <h1 class="hero-title">Madrid<br><em>&</em> Mallorca</h1>
+  <p class="hero-subtitle">Sun, tapas, coves & cerveza</p>
+  <div class="hero-dates">
+    <span class="hero-date-pill">✈ Aug 16 — JFK Departure</span>
+    <span class="hero-date-pill">🏙 Madrid Aug 17–20</span>
+    <span class="hero-date-pill">🏝 Mallorca Aug 20–26</span>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- OVERVIEW STRIP -->
+<div class="overview-strip">
+  <div class="overview-item">
+    <span class="overview-icon">✈️</span>
+    <div>
+      <span class="overview-label">Departure</span>
+      <span class="overview-value">Aug 16 · JFK 8pm</span>
+    </div>
+  </div>
+  <div class="overview-item">
+    <span class="overview-icon">🌙</span>
+    <div>
+      <span class="overview-label">Nights</span>
+      <span class="overview-value">10 Nights Total</span>
+    </div>
+  </div>
+  <div class="overview-item">
+    <span class="overview-icon">🏨</span>
+    <div>
+      <span class="overview-label">Hotels</span>
+      <span class="overview-value">3 Properties</span>
+    </div>
+  </div>
+  <div class="overview-item">
+    <span class="overview-icon">👥</span>
+    <div>
+      <span class="overview-label">Travelers</span>
+      <span class="overview-value">2 People</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!--  MADRID                                 -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="destination-section">
+  <div class="destination-header madrid">
+    <div>
+      <span class="dest-tag">Stop 01 · Spain</span>
+      <h2 class="dest-city">Madrid</h2>
+    </div>
+    <div class="dest-meta">
+      <div class="dest-dates-badge">📅 Aug 17 – 20 · 3 Nights</div>
+      <p class="dest-description">Late nights, world-class art, flamenco, and the best ham you've ever eaten.</p>
+    </div>
+  </div>
+
+  <!-- MADRID DAYS -->
+  <div class="days-container">
+
+    <!-- DAY 0 — Aug 16 DEPARTURE -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">0</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Saturday, August 16</p>
+          <h3 class="day-title">Departure — JFK → Madrid</h3>
+          <div class="day-badges">
+            <span class="badge badge-travel">Travel Day</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content single-col">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Evening</span>
+            <span class="timeline-text">Head to <strong>JFK Airport</strong> — allow plenty of time for check-in and security</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">8:00 PM</span>
+            <span class="timeline-text"><strong>Depart JFK</strong> — overnight transatlantic flight to Madrid Barajas (MAD). ~8 hrs.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Tip</span>
+            <span class="timeline-text">Try to sleep on the plane — you land in the morning and want energy for Day 1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">1</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Sunday, August 17</p>
+          <h3 class="day-title">Arrival, Flamenco & HER</h3>
+          <div class="day-badges">
+            <span class="badge badge-activity">Flamenco</span>
+            <span class="badge badge-food">Dinner</span>
+            <span class="badge badge-explore">Settle In</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content single-col">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text">Land at <strong>Madrid Barajas (MAD)</strong> · customs · transfer to hotel</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Midday</span>
+            <span class="timeline-text">Check in at <strong>Hilton Canopy Madrid</strong> · freshen up, drop bags, get oriented</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Explore the neighborhood · coffee for Ciarra at <strong>Cafe Dude</strong> or <strong>Ambu</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">6:00 PM</span>
+            <span class="timeline-text"><strong>Flamenco at Torres Bermejas</strong> <span class="confirmed">✓ Book in Advance</span> — show runs ~90 min</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">~7:30 PM</span>
+            <span class="timeline-text">Churros at <strong>Chocolatería San Ginés</strong> — perfect post-show treat</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">8:30 PM</span>
+            <span class="timeline-text"><strong>Dinner at HER</strong> <span class="confirmed">✓ Booked</span></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Night</span>
+            <span class="timeline-text">First drink — <strong>Bar Frecuencia</strong>, <strong>Salmon Guru</strong>, or <strong>Bad Company</strong> — or call it early after the flight!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">2</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Monday, August 18</p>
+          <h3 class="day-title">Art, Parks & Quispe</h3>
+          <div class="day-badges">
+            <span class="badge badge-explore">Museums</span>
+            <span class="badge badge-explore">Parks</span>
+            <span class="badge badge-food">Dinner</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text">Hotel breakfast, then walk to <strong>Retiro Park</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Midday</span>
+            <span class="timeline-text"><strong>Prado Museum</strong> — allow 2–3 hrs. Book tickets in advance to skip the queue</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Lunch at <strong>Mercado San Miguel</strong> or <strong>Botin</strong> (oldest restaurant in the world!)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Afternoon</span>
+            <span class="timeline-text">Write a wish at <strong>La Tienda de los Deseos</strong> · Custom postcards at <strong>La Postelera</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">8:30 PM</span>
+            <span class="timeline-text"><strong>Dinner at Quispe</strong> <span class="confirmed">✓ Booked</span></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">After Dinner</span>
+            <span class="timeline-text">Rooftop drinks — <strong>Picalagartos</strong> or <strong>360 Rooftop Bar</strong></span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Lunch Options</h4>
+          <ul class="simple-list">
+            <li>Mercado San Miguel</li>
+            <li>Botin — oldest restaurant in the world</li>
+            <li>TKO — $1 tacos + $5 margs</li>
+            <li>Ichikani Hand Roll Bar</li>
+            <li>Divorare Italian Sandwiches</li>
+            <li>Ramses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">3</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Tuesday, August 19</p>
+          <h3 class="day-title">Royal Palace, Real Madrid & Late Nights</h3>
+          <div class="day-badges">
+            <span class="badge badge-explore">Sightseeing</span>
+            <span class="badge badge-activity">Real Madrid</span>
+            <span class="badge badge-food">Bars</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text">Hotel breakfast · <strong>Royal Palace of Madrid</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Tapas tour on <strong>Calle de la Cava Baja</strong> · Get that frozen yogurt at <strong>Myka Greek</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Evening</span>
+            <span class="timeline-text"><strong>Real Madrid game</strong> at Santiago Bernabéu — pre-game drinks nearby</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Post-game</span>
+            <span class="timeline-text">Post-match drinks at <strong>Entre Santos</strong> or explore the bars if the energy is there</span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Bars & Speakeasies</h4>
+          <ul class="simple-list">
+            <li>Bar Frecuencia</li>
+            <li>Bad Company</li>
+            <li>Picalagartos Rooftop</li>
+            <li>El Willy HiFi Bar</li>
+            <li>360 Rooftop Bar</li>
+            <li>Bar Cock</li>
+            <li>Salmon Guru</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">4</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Wednesday, August 20</p>
+          <h3 class="day-title">Hotel Breakfast → Fly to Mallorca</h3>
+          <div class="day-badges">
+            <span class="badge badge-travel">Travel Day</span>
+            <span class="badge badge-beach">Arrival</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content single-col">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text">Hotel breakfast at <strong>Hilton Canopy Madrid</strong> · pack up · taxi or train to Madrid Barajas (MAD)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">~10–12 PM</span>
+            <span class="timeline-text"><strong>Flight MAD → PMI</strong> (~1hr 25min) · Book Iberia Express direct</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Pick up rental car at Palma airport · drive to <strong>Cala D'or</strong> (~1hr)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Afternoon</span>
+            <span class="timeline-text">Check in at <strong>Inturotel Cala Esmeralda</strong> · dip at <strong>Cala Esmeralda / Cala Gran</strong> (connected to hotel)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Dinner</span>
+            <span class="timeline-text"><strong>SOY</strong> or <strong>Churchill's Tapas Bar</strong> near the marina (walk-in)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MADRID EXTRAS -->
+  <div class="madrid-extras" style="margin-top:40px;">
+    <div class="section-intro">
+      <span class="section-intro-tag">Madrid Reference</span>
+      <h3 class="section-intro-title">Food, Coffee & Must-Dos</h3>
+    </div>
+    <div class="extras-grid">
+      <div class="extras-card">
+        <h4>Breakfast Options</h4>
+        <ul>
+          <li>Mazal Bagels</li>
+          <li>La Casa Amanda (pancakes!)</li>
+          <li>El Gordito (pancakes)</li>
+          <li>Nolita</li>
+          <li>Watts Cantina</li>
+        </ul>
+      </div>
+      <div class="extras-card">
+        <h4>Activities</h4>
+        <ul>
+          <li>Prado Museum</li>
+          <li>Retiro Park</li>
+          <li>Royal Palace</li>
+          <li>Flamenco at Torres Bermejas — Aug 17, 6pm</li>
+          <li>Real Madrid game — Aug 19</li>
+          <li>Tapas tour — Calle de la Cava Baja</li>
+          <li>La Tienda de los Deseos — write a wish!</li>
+          <li>La Postelera — custom postcards</li>
+          <li>Chocolatería San Ginés — churros</li>
+        </ul>
+      </div>
+      <div class="extras-card">
+        <h4>Coffee (for Ciarra)</h4>
+        <ul>
+          <li>Cafe Dude</li>
+          <li>Ambu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!--  MALLORCA                               -->
+<!-- ═══════════════════════════════════════ -->
+
+<section class="destination-section">
+  <div class="destination-header mallorca">
+    <div>
+      <span class="dest-tag ocean">Stop 02 · Balearic Islands</span>
+      <h2 class="dest-city">Mallorca</h2>
+    </div>
+    <div class="dest-meta">
+      <div class="dest-dates-badge">📅 Aug 20 – 26 · 6 Nights</div>
+      <p class="dest-description">Crystalline coves, mountain villages, and sunsets that last forever.</p>
+    </div>
+  </div>
+
+  <!-- BASE 1: CALA D'OR -->
+  <div class="section-intro">
+    <span class="section-intro-tag">Base 01 · Aug 20–23</span>
+    <h3 class="section-intro-title">Cala D'or — Inturotel Cala Esmeralda</h3>
+  </div>
+
+  <div class="days-container">
+
+    <!-- CALA D'OR DAY 1 already covered above (Aug 20) -->
+
+    <!-- DAY 5 — Aug 21 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">5</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Thursday, August 21</p>
+          <h3 class="day-title">Calm Beach Day — Cala Mondragó</h3>
+          <div class="day-badges">
+            <span class="badge badge-beach">Beach</span>
+            <span class="badge badge-explore">Nature Park</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content single-col">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text"><strong>Cala Mondragó / S'Amarador</strong> — full lazy day inside the natural park. Sandy, calm, shallow water. Arrive early for parking. Beach bar and lifeguard on site.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Explore the park trails between coves, swim, relax</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Dinner</span>
+            <span class="timeline-text"><strong>Diferent</strong> — Mediterranean fusion with harbor terrace views. Go early in August (walk-in)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6 — Aug 22 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">6</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Friday, August 22</p>
+          <h3 class="day-title">Epic Cove Day</h3>
+          <div class="day-badges">
+            <span class="badge badge-beach">Coves</span>
+            <span class="badge badge-activity">Snorkeling</span>
+            <span class="badge badge-food">Bo.Cana</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">8:00 AM</span>
+            <span class="timeline-text">Leave early — drive to <strong>Cala Llombards</strong> parking</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">8:30 AM</span>
+            <span class="timeline-text"><strong>Caló des Moro</strong> — walk 1.5km from parking. Often called the most beautiful beach in Mallorca. Go early — authorities regulate numbers from ~10am in August</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">10:30 AM</span>
+            <span class="timeline-text">Walk back to <strong>Cala Llombards</strong> — lounge and swim properly</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text"><strong>Cala Sa Nau</strong> — dramatic rocky setting, different energy</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Dinner</span>
+            <span class="timeline-text"><strong>Bo.Cana</strong> <span class="confirmed">✓ Booked</span></span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Coves at a Glance</h4>
+          <ul class="simple-list ocean">
+            <li><strong>Caló des Moro</strong> — dramatic cliffs, crystal turquoise, arrive before 9am</li>
+            <li><strong>Cala Llombards</strong> — sandy, calm, proper lounge beach</li>
+            <li><strong>Cala Sa Nau</strong> — rocky setting, beautiful afternoon spot</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 7 — Aug 23 TRANSITION -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">7</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Saturday, August 23</p>
+          <h3 class="day-title">South Coast Drive → Santa Ponsa</h3>
+          <div class="day-badges">
+            <span class="badge badge-travel">Transition</span>
+            <span class="badge badge-beach">Cala Pi</span>
+            <span class="badge badge-beach">Es Trenc</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Early AM</span>
+            <span class="timeline-text">Check out of Inturotel · load the car</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text"><strong>Cala Pi</strong> — sheltered cove at the mouth of a torrent, crystal water, natural pine shade. Quiet and intimate.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Morning</span>
+            <span class="timeline-text"><strong>Es Trenc</strong> — Mallorca's Caribbean. White sand, turquoise water, 2km of protected coastline. Arrive before 10am — parking fills fast. <strong>Bring cash.</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Drive to Santa Ponsa · check in at <strong>Iberostar Selection Jardín del Sol</strong></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Dinner</span>
+            <span class="timeline-text"><strong>Vandal</strong> (Palma) <span class="confirmed">✓ Booked</span> — global tapas concept in Santa Catalina, buzzy open kitchen, creative flavors. ~30 min drive from hotel.</span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Beach Notes</h4>
+          <ul class="simple-list ocean">
+            <li><strong>Cala Pi</strong> — only 25 min from Es Trenc. Do this first, quieter mornings.</li>
+            <li><strong>Es Trenc</strong> — natural park, no sunbeds. Bring mat/towel and snacks. Cash only for parking.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BASE 2 DIVIDER -->
+  <div class="base-divider">
+    <div class="base-divider-line"></div>
+    <span class="base-divider-label">Moving to Santa Ponsa</span>
+    <div class="base-divider-line"></div>
+  </div>
+
+  <!-- BASE 2: SANTA PONSA -->
+  <div class="section-intro">
+    <span class="section-intro-tag">Base 02 · Aug 23–26</span>
+    <h3 class="section-intro-title">Santa Ponsa — Iberostar Selection Jardín del Sol</h3>
+  </div>
+
+  <div class="days-container">
+
+    <!-- DAY 8 — Aug 24 SOLLER -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">8</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Sunday, August 24</p>
+          <h3 class="day-title">Sóller Day Trip</h3>
+          <div class="day-badges">
+            <span class="badge badge-activity">Citrus Farm</span>
+            <span class="badge badge-explore">Old Town</span>
+            <span class="badge badge-activity">Vintage Tram</span>
+            <span class="badge badge-food">Neni</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text"><strong>Santa Ponsa Beach</strong> — walkable from hotel, relaxed morning before the drive</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Early Afternoon</span>
+            <span class="timeline-text">Drive to Sóller (~45 min, scenic mountain road through Tramuntana)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">1:00 PM</span>
+            <span class="timeline-text"><strong>Ecovinyassa Citrus Farm Tour</strong> <span class="confirmed">✓ Booked</span></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Mid Afternoon</span>
+            <span class="timeline-text">Wander <strong>Sóller Old Town</strong> — cafés, shops, the main square</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Afternoon</span>
+            <span class="timeline-text"><strong>Vintage tram to Port de Sóller</strong> — runs every ~30 min, stunning ride</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Pre-Dinner</span>
+            <span class="timeline-text">Drinks at the port, watch the boats come in</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">6:30 PM</span>
+            <span class="timeline-text"><strong>Dinner at Neni</strong> <span class="confirmed">✓ Booked</span></span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Evening</span>
+            <span class="timeline-text">Drive back to Santa Ponsa (~45 min)</span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Tram Tip</h4>
+          <ul class="simple-list ocean">
+            <li>Tram runs approx every 30 minutes from Sóller to Port de Sóller</li>
+            <li>Keep track of timing between the farm tour and old town so you're not rushing</li>
+            <li>Port de Sóller is already on your beaches list — enjoy the walk along the waterfront before dinner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 9 — Aug 25 LAST DAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">9</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Monday, August 25</p>
+          <h3 class="day-title">Last Day — Cala Fornells & Forn de Sant Joan</h3>
+          <div class="day-badges">
+            <span class="badge badge-beach">Cala Fornells</span>
+            <span class="badge badge-food">Forn de Sant Joan</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Morning</span>
+            <span class="timeline-text"><strong>Cala Fornells</strong> — stunning cove near Peguera, exceptional snorkeling. Golden sand, dramatic cliffs, pine surroundings. Go early — it fills up.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Afternoon</span>
+            <span class="timeline-text">Back to hotel — freshen up, rest, final evening prep</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Evening</span>
+            <span class="timeline-text">Drive to Palma (~30 min)</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">9:00 PM</span>
+            <span class="timeline-text"><strong>Forn de Sant Joan</strong> (Palma) <span class="confirmed">✓ Booked</span> — modern Mediterranean in a stunning 19th-century bakery in La Lonja. Perfect last night dinner.</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Late Night</span>
+            <span class="timeline-text">Last drinks in Palma or drive back to Santa Ponsa</span>
+          </div>
+        </div>
+        <div class="content-block">
+          <h4>Notes</h4>
+          <ul class="simple-list ocean">
+            <li><strong>Cala Fornells</strong> — go early, parking fills fast. Snorkel gear worth bringing.</li>
+            <li><strong>Forn de Sant Joan</strong> — La Lonja neighborhood, old town Palma. Smart casual dress.</li>
+            <li><strong>Sunset catamaran</strong> — TBD, possibly from Cala D'or on Aug 21 or 22. To be booked.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 10 — Aug 26 DEPARTURE -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-number-block">
+          <span class="day-num">10</span>
+          <span class="day-label">Day</span>
+        </div>
+        <div class="day-title-area">
+          <p class="day-date">Tuesday, August 26</p>
+          <h3 class="day-title">Homeward Bound</h3>
+          <div class="day-badges">
+            <span class="badge badge-travel">Early Flight</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-content single-col">
+        <div class="content-block">
+          <h4>Schedule</h4>
+          <div class="timeline-item">
+            <span class="timeline-time">Early AM</span>
+            <span class="timeline-text">Check out, drive to Palma Airport (PMI) · Return rental car</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">Departure</span>
+            <span class="timeline-text">Early flight home. Buenas noches, España. 🇪🇸</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BOOKING CHECKLIST -->
+<section class="checklist-section">
+  <div class="checklist-header">
+    <span class="checklist-tag">Action Items</span>
+    <h2 class="checklist-title">Book These<br>Before You Go</h2>
+  </div>
+  <div class="checklist-grid">
+
+    <div class="checklist-item urgent">
+      <div class="urgent-badge">Urgent</div>
+      <span class="checklist-priority">Flight</span>
+      <h3 class="checklist-name">Madrid → Mallorca</h3>
+      <p class="checklist-detail">Book now — August 20 peak summer. <strong>Iberia Express</strong> direct, 10am–12pm departure. MAD Terminal 1 or 4 → PMI. 1hr 25min.</p>
+    </div>
+
+    <div class="checklist-item">
+      <span class="checklist-priority">TBD — Book When Ready</span>
+      <h3 class="checklist-name">Sunset Catamaran</h3>
+      <p class="checklist-detail">Likely departing from <strong>Cala D'or</strong> on Aug 21 or 22. Glass-bottom catamaran, half day. Book via GetYourGuide or local operators. August fills fast.</p>
+    </div>
+
+    <div class="checklist-item">
+      <span class="checklist-priority">Madrid · Still Open</span>
+      <h3 class="checklist-name">Flamenco at Torres Bermejas</h3>
+      <p class="checklist-detail">Book in advance for Aug 19. Popular show, fills up in summer.</p>
+    </div>
+
+    <div class="checklist-item">
+      <span class="checklist-priority">Madrid · Recommended</span>
+      <h3 class="checklist-name">Prado Museum Tickets</h3>
+      <p class="checklist-detail">Pre-book to skip the queue. Allow 2–3 hours inside.</p>
+    </div>
+
+    <div class="checklist-item">
+      <span class="checklist-priority">Already Confirmed ✓</span>
+      <h3 class="checklist-name">Confirmed Reservations</h3>
+      <p class="checklist-detail"><strong>HER</strong> — Aug 17, 8:30pm · <strong>Quispe</strong> — Aug 18, 8:30pm · <strong>Bo.Cana</strong> — Aug 22 · <strong>Ecovinyassa Farm Tour</strong> — Aug 24, 1pm · <strong>Neni</strong> — Aug 24, 6:30pm · <strong>Vandal</strong> — Aug 23 · <strong>Forn de Sant Joan</strong> — Aug 25, 9pm</p>
+    </div>
+
+    <div class="checklist-item">
+      <span class="checklist-priority">Logistics</span>
+      <h3 class="checklist-name">Rental Car — Mallorca</h3>
+      <p class="checklist-detail">Pick up at PMI on Aug 20 afternoon. Return Aug 26 morning. Essential for Cala D'or, south coast, and Sóller day trip.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MAYBE LIST -->
+<section class="maybe-section">
+  <span class="maybe-tag">Keep in Mind</span>
+  <h2 class="maybe-title">The Maybe List</h2>
+  <div class="maybe-grid">
+    <div class="maybe-card">
+      <h3 class="maybe-card-name">Restaurante Illeta</h3>
+      <p class="maybe-card-detail">Camp de Mar. Lunch only. Dining on its own small island accessible by bridge — genuinely unique setting. Book 15 days in advance. Decide closer to the trip.</p>
+    </div>
+    <div class="maybe-card">
+      <h3 class="maybe-card-name">Gran Folies Beach Club</h3>
+      <p class="maybe-card-detail">Port d'Andratx, southwest Mallorca. Cheapest of the beach clubs. Could work as a spontaneous scenic southwest coast drive day from Santa Ponsa.</p>
+    </div>
+    <div class="maybe-card">
+      <h3 class="maybe-card-name">Bullfighting — Madrid</h3>
+      <p class="maybe-card-detail">Las Ventas arena. Runs all afternoon — factor this in if you want to go, as it takes a full block of time. Worth deciding before you arrive.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">"The world is a book, and those who do not travel read only one page."</p>
+  <p class="footer-dates">Aug 17 – 26, 2026</p>
+</footer>
+
+</body>
+</html>
